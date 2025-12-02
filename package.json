@@ -1,0 +1,80 @@
+{
+  "name": "codemender-ia",
+  "displayName": "CodeMender IA: Universal Cloud Architect",
+"description": "Universal Cloud Architect for VS Code. Supports Gemini, OpenAI, & Local LLMs. Analyzes Technical Debt, Cloud Readiness, and Logic Complexity.",
+  "keywords": [
+    "AI",
+    "Refactoring",
+    "Cloud Native",
+    "Technical Debt",
+    "Gemini",
+    "OpenAI",
+    "DeepSeek",
+    "Linter",
+    "DevOps"
+  ],
+    "version": "3.0.0",
+  "publisher": "SEOSiri",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "icon": "icon.png",
+  "categories": [
+    "Programming Languages",
+    "Linters",
+    "Azure",
+    "Machine Learning"
+  ],
+  "activationEvents": [],
+  "main": "./src/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "codemender.analyze",
+        "title": "CodeMender: Analyze Logic & Cloud Readiness"
+      },
+      {
+        "command": "codemender.connectCMS",
+        "title": "CodeMender: Context Switcher"
+      }
+    ],
+    "configuration": {
+      "title": "CodeMender IA",
+      "properties": {
+        "codemender.provider": {
+          "type": "string",
+          "enum": ["Gemini", "OpenAI", "Anthropic", "Custom/Local"],
+          "default": "Gemini",
+          "description": "Select your AI Intelligence Provider."
+        },
+        "codemender.apiKey": {
+          "type": "string",
+          "description": "Enter API Key for the selected provider.",
+          "default": ""
+        },
+        "codemender.modelName": {
+          "type": "string",
+          "description": "Model ID (e.g., gemini-1.5-flash, gpt-4o, claude-3-opus, deepseek-coder).",
+          "default": "gemini-1.5-flash"
+        },
+        "codemender.baseUrl": {
+          "type": "string",
+          "description": "Base URL for Custom/Local models (e.g., http://localhost:11434/v1). Leave empty for standard APIs.",
+          "default": ""
+        }
+      }
+    },
+    "menus": {
+      "editor/context": [
+        {
+          "command": "codemender.analyze",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SEOSiri-Official/codemender-ia"
+  }
+}
